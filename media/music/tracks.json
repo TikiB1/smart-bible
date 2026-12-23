@@ -1,0 +1,29 @@
+{
+  "note": "Original instrumental church music made for Dr. Brinson's Smart Bible with ElevenLabs Music (Dec 2026).",
+  "tracks": [
+    {
+      "id": "mississippi-sunday",
+      "title": "Mississippi Sunday Morning",
+      "style": "Southern Mississippi church organ, tambourine and hand claps",
+      "file": "media/music/mississippi-sunday.mp3",
+      "duration": 180,
+      "soft": "media/music/mississippi-sunday-soft.mp3"
+    },
+    {
+      "id": "delta-devotion",
+      "title": "Delta Devotion",
+      "style": "Slow 12/8 Delta church sway with Hammond organ and piano",
+      "file": "media/music/delta-devotion.mp3",
+      "duration": 210,
+      "soft": "media/music/delta-devotion-soft.mp3"
+    },
+    {
+      "id": "sanctuary-organ",
+      "title": "Sanctuary Organ",
+      "style": "Gentle gospel organ and piano worship",
+      "file": "media/music/sanctuary-organ.mp3",
+      "duration": 180,
+      "soft": "media/music/sanctuary-organ-soft.mp3"
+    }
+  ]
+}
