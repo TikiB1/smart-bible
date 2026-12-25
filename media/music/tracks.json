@@ -1,29 +1,29 @@
 {
-  "note": "Original instrumental church music made for Dr. Brinson's Smart Bible with ElevenLabs Music (Dec 2026).",
+  "note": "Gospel choir songs made for Dr. Brinson's Smart Bible with ElevenLabs Music (Dec 2026). The words are from the King James Bible.",
   "tracks": [
     {
-      "id": "mississippi-sunday",
-      "title": "Mississippi Sunday Morning",
-      "style": "Southern Mississippi church organ, tambourine and hand claps",
-      "file": "media/music/mississippi-sunday.mp3",
-      "duration": 180,
-      "soft": "media/music/mississippi-sunday-soft.mp3"
+      "id": "joyful-noise",
+      "title": "Make a Joyful Noise",
+      "style": "Psalm 100 • fast and joyful, the full choir with organ, drums and hand claps",
+      "file": "media/music/joyful-noise.mp3",
+      "duration": 170,
+      "soft": "media/music/joyful-noise-soft.mp3"
     },
     {
-      "id": "delta-devotion",
-      "title": "Delta Devotion",
-      "style": "Slow 12/8 Delta church sway with Hammond organ and piano",
-      "file": "media/music/delta-devotion.mp3",
-      "duration": 210,
-      "soft": "media/music/delta-devotion-soft.mp3"
+      "id": "joy-in-the-morning",
+      "title": "Joy Cometh in the Morning",
+      "style": "Psalm 30 • a swaying Delta choir that keeps building",
+      "file": "media/music/joy-in-the-morning.mp3",
+      "duration": 169,
+      "soft": "media/music/joy-in-the-morning-soft.mp3"
     },
     {
-      "id": "sanctuary-organ",
-      "title": "Sanctuary Organ",
-      "style": "Gentle gospel organ and piano worship",
-      "file": "media/music/sanctuary-organ.mp3",
-      "duration": 180,
-      "soft": "media/music/sanctuary-organ-soft.mp3"
+      "id": "this-is-the-day",
+      "title": "This Is the Day",
+      "style": "Psalm 118 • a driving praise song with the whole choir and band",
+      "file": "media/music/this-is-the-day.mp3",
+      "duration": 168,
+      "soft": "media/music/this-is-the-day-soft.mp3"
     }
   ]
 }

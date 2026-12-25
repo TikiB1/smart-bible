@@ -1,10 +1,12 @@
 // The web app without the internet (iPhones, and browsers on other devices). See sw.js. Inside the Android, iPhone and Windows
 // apps every file is there already.
-import { S } from './state.js';
+import { S, APPLE } from './state.js';
 
 const possible = () => !S.native && location.protocol === 'https:' && 'serviceWorker' in navigator && 'caches' in window;
 let list = null;
-const files = async () => (list ||= await fetch('offline.json').then((r) => (r.ok ? r.json() : null)).catch(() => null));
+// Of the songs, iPhones use the softer copies and everything else the normal ones (see music.js).
+const mine = ([p]) => !p.startsWith('media/music/') || !p.endsWith('.mp3') || p.endsWith('-soft.mp3') === APPLE;
+const files = async () => (list ||= await fetch('offline.json').then((r) => (r.ok ? r.json() : null)).then((f) => f && { ...f, files: f.files.filter(mine) }).catch(() => null));
 const box = async () => { const names = (await caches.keys()).filter((n) => n.startsWith('sb-texts-')), now = (await files())?.cache; return names.includes(now) ? now : now || ''; };
 
 export function startOffline() {

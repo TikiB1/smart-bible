@@ -1,5 +1,5 @@
 // Small UI toolkit: escaping, templates, icons, toasts, dialogs, Markdown and file helpers.
-import { S } from './state.js';
+import { S, APPLE } from './state.js';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -206,6 +206,11 @@ export async function saveBlob(name, blob) {
       return r;
     } catch (e) { if (e?.message !== 'cancelled') toast(e?.message || 'The file could not be saved.', 'err'); return null; }
   }
+  // On an iPhone the way to Files, a printer or a message is its share list. A download from the Home Screen icon goes nowhere.
+  if (APPLE) {
+    const file = new File([blob], name, { type: (blob.type || 'application/octet-stream').split(';')[0] });
+    if (canShareFiles([file])) return (await shareFiles([file], { title: name, ready: 'Your file is ready.', label: 'Save' })) ? { path: '' } : null;
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -227,7 +232,7 @@ export function canShareFiles(files) {
   if (S.native) return !!S.native.shareFile;
   try { return !!navigator.canShare?.({ files: files || [new File(['x'], 'x.pdf', { type: 'application/pdf' })] }); } catch { return false; }
 }
-export async function shareFiles(files, { title = '', text = '' } = {}) {
+export async function shareFiles(files, { title = '', text = '', ready = 'Your pages are ready.', label = 'Send' } = {}) {
   try {
     if (S.native?.shareFile) await S.native.shareFile({ title, text, files: await Promise.all(files.map(async (f) => ({ name: f.name, mime: f.type, data: await blobToBase64(f) }))) });
     else await navigator.share({ files, title, text: text || undefined });
@@ -235,7 +240,7 @@ export async function shareFiles(files, { title = '', text = '' } = {}) {
   } catch (e) {
     if (e?.name === 'AbortError') return false;
     // Some browsers forget the tap while the pages were being made: ask for one more.
-    if (e?.name === 'NotAllowedError') { toast('Your pages are ready.', 'ok', 15000, { label: 'Send', onClick: () => navigator.share({ files, title, text: text || undefined }).catch(() => {}) }); return true; }
+    if (e?.name === 'NotAllowedError') { toast(ready, 'ok', 15000, { label, onClick: () => navigator.share({ files, title, text: text || undefined }).catch(() => {}) }); return true; }
     toast(e?.message || 'Sharing is not available on this device.', 'err');
     return false;
   }

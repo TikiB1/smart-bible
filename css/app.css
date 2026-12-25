@@ -147,6 +147,7 @@ html:has(body.is-mobile) { scroll-padding: calc(62px + env(safe-area-inset-top))
 .m-nav a.on { background: linear-gradient(180deg, #7016c0, #3d0876); color: #fff; box-shadow: inset 0 0 0 1px rgba(240, 190, 255, .5), 0 0 16px rgba(160, 60, 255, .45); }
 .crop { position: relative; display: block; width: 100%; aspect-ratio: var(--cw) / var(--ch); background-repeat: no-repeat; container-type: inline-size; --u: calc(100cqw / var(--cw));
   background-size: calc(100% * 1672 / var(--cw)) auto; background-position: calc(var(--cx) / (1672 - var(--cw)) * 100%) calc(var(--cy) / (941 - var(--ch)) * 100%); border: 0; padding: 0; text-align: left; color: inherit; border-radius: 16px; }
+@supports not (width: 1cqw) { .crop { --u: calc((100vw - 28px) / var(--cw)); } }       /* iPhones before iOS 16 */
 button.crop, a.crop { cursor: pointer; }
 .m-home { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .m-home .hero { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }

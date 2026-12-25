@@ -1,6 +1,6 @@
 // Tells the phone, browser or computer what is playing, so the buttons on Bluetooth headphones, speakers, keyboards,
 // the car and the lock screen work. The Bible reading comes first; the music has the buttons when nothing is being read.
-import { S, emit } from './state.js';
+import { S, emit, APPLE } from './state.js';
 
 let bible = null, music = null;      // { playing, title, text, background, press(action) }
 let musicToo = false;                // the last pause also silenced the music, so play brings both back
@@ -53,8 +53,7 @@ function browserControls(info) {
 
 // Browsers give the buttons only to pages that play audio, and a reading voice does not count. So a silent track plays under it.
 let quiet = null;
-function quietTrack(on) {
-  if (!on) { quiet?.pause(); return; }
+function quietPlayer() {
   if (!quiet) {
     const rate = 8000, n = rate * 10, b = new Uint8Array(44 + n).fill(128), d = new DataView(b.buffer);
     const text = (at, s) => [...s].forEach((c, i) => { b[at + i] = c.charCodeAt(0); });
@@ -64,5 +63,11 @@ function quietTrack(on) {
     quiet = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' })));
     quiet.loop = true;
   }
-  quiet.play().catch(() => { /* the browser wants a tap first; reading works without it */ });
+  return quiet;
 }
+function quietTrack(on) {
+  if (on) quietPlayer().play().catch(() => { /* the browser wants a tap first; reading works without it */ });
+  else quiet?.pause();
+}
+// An iPhone plays only what a tap has touched.
+if (APPLE) window.addEventListener('click', () => { if (!S.native) quietPlayer().load(); }, { once: true, capture: true });

@@ -2,6 +2,8 @@
 // Used to send a flyer by text message, or a program as an email attachment, without a print window or a server.
 import { embedFonts } from './print.js';
 
+const SAFARI = /AppleWebKit/.test(navigator.userAgent) && !/Chrom|Android|Edg/.test(navigator.userAgent);
+
 const IN = 96;                                                       // CSS pixels in an inch
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -65,6 +67,7 @@ export async function pictures(html, { scale = 2.2, onPage } = {}) {
       await wait(120);                                                // lets the fonts inside the picture settle
       const c = document.createElement('canvas'); c.width = Math.round(W * scale); c.height = Math.round(H * scale);
       const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      if (SAFARI) { g.drawImage(img, 0, 0, c.width, c.height); await wait(500); g.fillRect(0, 0, c.width, c.height); }      // it opens the letters and pictures inside only when it draws them
       g.drawImage(img, 0, 0, c.width, c.height);
       const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9));
       if (!blob) throw new Error('This page could not be turned into a picture.');

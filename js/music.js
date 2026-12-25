@@ -1,4 +1,4 @@
-// Background gospel music (original Southern Mississippi church instrumentals) with automatic quiet time:
+// Background gospel music (uplifting church choir songs, see assets/music-src/choir-songs.json) with automatic quiet time:
 // it fades out while Live Church listens to the preacher, during the church's service times, when the microphone
 // hears service-opening words ("let us pray", "open your Bibles to..."), while the app reads aloud, and on request.
 import { S, emit, on, setPref, appHidden } from './state.js';
@@ -29,7 +29,7 @@ let startedAt = 0;               // when a song last began to sound
 const blockers = new Set();      // things that need silence right now (intro, story theater, audio Bible)
 
 const base = () => Math.max(0, Math.min(1, S.prefs.musicVolume ?? 0.32));
-const target = () => (ducked ? base() * 0.22 : base());
+const target = () => (ducked ? base() * 0.14 : base());          // the choir sings words, so it is only a whisper under the reading voice
 
 function hush() { if (!audio.paused) { ours = true; audio.pause(); } }
 
@@ -46,8 +46,8 @@ function rampTo(v, ms = 900, then) {
 
 function order() {
   const sel = S.prefs.musicTrack || 'all';
-  if (sel !== 'all') return tracks.filter(t => t.id === sel);
-  return tracks;
+  const one = tracks.filter(t => t.id === sel);
+  return one.length ? one : tracks;                  // also when the chosen song is no longer in the app
 }
 
 function load(i) {

@@ -40,7 +40,7 @@ export default async function share(el, ctx) {
   // ---- other people's phones ----
   const pane = $('.pane', el);
   const codeBox = (address, note) => `<div class="row" style="align-items:center;gap:18px"><button type="button" class="qr-box big" aria-label="Show the code large">${qrSvg(address, 'Code with the link to the app')}</button>
-    <div class="grow stack" style="flex:1 1 240px"><div>${note}</div><code style="word-break:break-all">${esc(address.replace(/^https:\/\//, ''))}</code>
+    <div class="grow stack" style="flex:1 1 240px"><div>${note}</div><code style="overflow-wrap:anywhere">${esc(address.replace(/^https:\/\//, '')).replace(/\//g, '/<wbr>')}</code>
     <div class="row"><button type="button" class="btn gold send">${icon('share')} Send the link</button><button type="button" class="btn ghost copy">${icon('copy')} Copy</button><button type="button" class="btn ghost paper">${icon('print')} Print a handout</button></div></div></div>`;
   const draw = {
     iPhone() {

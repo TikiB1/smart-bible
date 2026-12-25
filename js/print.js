@@ -1,6 +1,6 @@
 // Printing, PDF and email for anything the app makes: programs, worksheets, sermons, devotionals.
 // Each document prints on its own, so the rest of the app never shows up on paper.
-import { S } from './state.js';
+import { S, APPLE } from './state.js';
 import { toast, modal, esc, icon, saveBlob, shareText, shareFiles, canShareFiles, writeEmail, openExternal, blobToBase64 } from './ui.js';
 
 export const FONT_CSS = `
@@ -117,6 +117,11 @@ export async function printDoc(html, { name = 'Smart Bible' } = {}) {
   if (S.native?.print) {
     try { await S.native.print({ html: await embedFonts(html), name }); return; }
     catch (e) { toast(e?.message || 'Printing is not available on this device.', 'err'); return; }
+  }
+  // Safari on an iPhone would print the screen of the app, not the document. The finished pages go to the share list, which has "Print".
+  if (APPLE) {
+    const pdf = await making(html, 'pdf'), file = pdf && new File([pdf], fileName(name, 'pdf'), { type: 'application/pdf' });
+    if (file && canShareFiles([file])) { toast('Choose “Print” in the list.', 'ok', 6000); await shareFiles([file], { title: name, label: 'Print' }); return; }
   }
   const f = await frameFor(html);
   try { f.contentWindow.focus(); f.contentWindow.print(); }

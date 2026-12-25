@@ -1,7 +1,7 @@
 // Addresses this copy of the app was built with. They stay empty until the app has a public home of its own, and every
 // feature that needs one says so in plain words instead of failing.
 export const SITE = {
-  version: '1.1.2',
+  version: '1.1.3',
   // Where people can open and install the app from any phone, for example "https://smart-bible.example". No slash at the end.
   home: 'https://tikib1.github.io/smart-bible',
   // Where the Android app file can be downloaded, when it is published. Empty: it is only handed on from phone to phone.

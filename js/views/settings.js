@@ -185,7 +185,7 @@ function musicPane(pane) {
   const svc = music.serviceTimes().map(s => `${esc(s.day)} ${esc(s.time)}`).join(', ');
   const st0 = music.state();
   pane.innerHTML = `<div class="card stack"><div class="row between"><b>Gospel music</b><span class="pill now"></span></div>
-      ${sw('music', 'Play background music', 'Southern Mississippi church organ, piano and hand claps, made for this app')}
+      ${sw('music', 'Play background music', 'An uplifting Southern gospel choir with organ, tambourine and hand claps, made for this app')}
       <div class="row"><button type="button" class="btn sm pl">${icon('play')} Play</button><button type="button" class="btn sm ghost pa">${icon('pause')} Pause</button><button type="button" class="btn sm ghost nx">${icon('next')} Next song</button></div>
       <label class="field"><span>Songs</span><select data-pref="musicTrack"><option value="all" ${S.prefs.musicTrack === 'all' ? 'selected' : ''}>All songs</option>${st0.tracks.map(t => `<option value="${esc(t.id)}" ${S.prefs.musicTrack === t.id ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></label>
       ${music.loudnessFixed ? '<p class="dim" style="margin:0">To make it louder or softer, use the buttons on the side of your iPhone or iPad.</p>' : range('musicVolume', 'Volume', 0, 1, 0.01, FMT.musicVolume)}${sw('musicShuffle', 'Shuffle')}${sw('musicBackground', 'Keep playing when the app is in the background')}</div>
@@ -320,6 +320,6 @@ function about(pane) {
       People, places and times from the Theographic Bible Metadata project, ${sa}, rearranged for this app (${link('https://github.com/robertrouse/theographic-bible-metadata', 'source')}).<br>
       Matthew Henry’s Concise Commentary, Nave’s Topical Bible, Easton’s Bible Dictionary and Spurgeon’s Morning and Evening are in the public domain.</div>
       <div class="dim">Notes and helps are a guide. Test them by the Scriptures, and bring your questions to your pastor.</div></div>
-    <div class="card stack"><b>Music, voice and lettering</b><div class="dim">Original instrumentals and Henrietta’s welcome were made for this app with ElevenLabs. Lettering: Great Vibes, Crimson Pro and Barlow Semi Condensed (SIL Open Font License).</div></div>`;
+    <div class="card stack"><b>Music, voice and lettering</b><div class="dim">The gospel choir songs and Henrietta’s welcome were made for this app with ElevenLabs. The words of the songs are from Psalms 30, 100 and 118 (King James Bible). Lettering: Great Vibes, Crimson Pro and Barlow Semi Condensed (SIL Open Font License).</div></div>`;
   pane.onclick = (e) => { const a = e.target.closest('[data-ext]'); if (a) { e.preventDefault(); openExternal(a.dataset.ext); } };
 }
